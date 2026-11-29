@@ -53,20 +53,11 @@
     will-change: transform, opacity;
   }
 
-  .flap-top {
-    transform-origin: 50% 0%;
-  }
-  .flap-bottom {
-    transform-origin: 50% 100%;
-  }
-  .flap-left {
-    transform-origin: 0% 50%;
-  }
-  .flap-right {
-    transform-origin: 100% 50%;
-  }
+  .flap-top { transform-origin: 50% 0%; }
+  .flap-bottom { transform-origin: 50% 100%; }
+  .flap-left { transform-origin: 0% 50%; }
+  .flap-right { transform-origin: 100% 50%; }
 
-  /* Se abren un tramo y se disuelven progresivamente sin recorrer toda la pantalla */
   #envelope-wrapper.open .flap-top {
     transform: translate3d(0, -34%, 40px) rotateX(36deg) scale(0.96);
     opacity: 0;
@@ -116,7 +107,6 @@
     letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
   }
 
-  /* Circunferencia exacta para r="44": 2 * pi * 44 = 276.46 */
   .progress-ring {
     stroke-dasharray: 276.46;
     stroke-dashoffset: 276.46;
@@ -154,7 +144,6 @@
     transition: opacity 0.15s ease, visibility 0s linear 0.15s;
   }
 
-  /* Luz dorada por debajo de las solapas (.envelope-svg tiene z-index: 10) */
   .flash-effect {
     position: absolute; inset: 0;
     background:
@@ -187,20 +176,44 @@
   }
 
   /* =========================================
-     CONTENIDO DE LA INVITACIÓN
+     CONTENIDO DE LA INVITACIÓN (100dvh para móvil)
      ========================================= */
-  .invitation-container { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; background-color: var(--bg-cream); position: relative; }
+  .invitation-container {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    background-color: var(--bg-cream);
+    position: relative;
+  }
   .invitation-container::-webkit-scrollbar { display: none; }
 
-  .slide { height: 100vh; width: 100vw; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 20px; position: relative; overflow: hidden; text-align: center; z-index: 2; }
+  .slide {
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    z-index: 2;
+  }
 
   .slide-marco::before {
-    content: ''; position: absolute; inset: 15px; border: 1px solid rgba(184, 142, 72, 0.4);
+    content: ''; position: absolute; inset: 15px; border: 1px solid rgba(184, 142, 72, 0.45);
     pointer-events: none; z-index: 5; transition: opacity 1s ease; opacity: 0;
   }
   .slide-marco::after {
     content: ''; position: absolute; top: 15px; right: 15px; width: 30px; height: 30px;
-    border-top: 1px solid rgba(184, 142, 72, 0.6); border-right: 1px solid rgba(184, 142, 72, 0.6);
+    border-top: 1px solid rgba(184, 142, 72, 0.65); border-right: 1px solid rgba(184, 142, 72, 0.65);
     pointer-events: none; z-index: 6; opacity: 0; transition: opacity 1s ease;
   }
   .slide.active.slide-marco::before, .slide.active.slide-marco::after { opacity: 1; }
@@ -229,14 +242,14 @@
   .countdown-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #888; }
 
   /* ================================
-     🌿 SLIDE ITINERARIO: RAÍCES SVG
+     🌿 SLIDE ITINERARIO: RAÍCES + FLOR INTEGRADA
      ================================ */
   .raices-bg {
     position: absolute;
     inset: 15px;
     z-index: 1;
     pointer-events: none;
-    opacity: 0.45;
+    opacity: 0.5;
     overflow: hidden;
   }
 
@@ -256,12 +269,12 @@
   .raices-bg .raiz {
     fill: none;
     stroke: var(--accent-gold);
-    stroke-width: 2.2;
+    stroke-width: 2.1;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  .raices-bg .raiz-centro { stroke-width: 2.1; }
+  .raices-bg .raiz-centro { stroke-width: 2; }
 
   .raices-bg .rama {
     fill: none;
@@ -287,27 +300,11 @@
 
   @keyframes drawPath { to { stroke-dashoffset: 0; } }
 
-  .flor-wrap {
-    position: absolute;
-    top: calc(15px + (100% - 30px) * (105 / 700));
-    left: 50%;
-    transform: translate(-50%, -100%);
-    width: 84px;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .flor-wrap svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    overflow: visible;
-  }
-
-  .flor-wrap .petalo {
-    fill: rgba(184, 142, 72, 0.25);
+  /* Flor anclada exactamente al final de las hélices (200, 125) */
+  .flor-grupo .petalo {
+    fill: rgba(184, 142, 72, 0.35);
     stroke: var(--accent-gold);
-    stroke-width: 1.25;
+    stroke-width: 1.3;
     stroke-linejoin: round;
     transform-box: fill-box;
     transform-origin: center bottom;
@@ -315,7 +312,7 @@
     opacity: 0;
   }
 
-  .flor-wrap .flor-centro {
+  .flor-grupo .flor-centro {
     fill: var(--accent-gold);
     opacity: 0;
     transform-box: fill-box;
@@ -323,12 +320,12 @@
     transform: scale(0);
   }
 
-  .slide.active .flor-wrap .petalo {
+  .slide.active .flor-grupo .petalo {
     animation: bloomFlower 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     animation-delay: calc(3.35s + var(--i, 0) * 0.07s);
   }
 
-  .slide.active .flor-wrap .flor-centro {
+  .slide.active .flor-grupo .flor-centro {
     animation: bloomCenter 0.4s ease-out 3.75s forwards;
   }
 
@@ -339,15 +336,15 @@
 
   @keyframes bloomCenter {
     0% { opacity: 0; transform: scale(0); }
-    100% { opacity: 0.85; transform: scale(1); }
+    100% { opacity: 0.9; transform: scale(1); }
   }
 
   .schedule-title {
     font-family: var(--font-serif);
     font-size: 32px;
     color: var(--accent-red);
-    margin-bottom: 40px;
-    margin-top: 25px;
+    margin-bottom: 34px;
+    margin-top: 38px;
     position: relative;
     z-index: 3;
     text-shadow: 0 0 10px rgba(247, 242, 235, 0.95), 0 0 20px rgba(247, 242, 235, 0.9);
@@ -355,7 +352,7 @@
 
   .timeline { position: relative; width: 100%; max-width: 320px; margin: 0 auto; text-align: left; z-index: 3; }
   .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.1); transform: translateX(-50%); }
-  .timeline-item { position: relative; margin-bottom: 35px; display: flex; justify-content: space-between; align-items: center; }
+  .timeline-item { position: relative; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; }
   .timeline-item:last-child { margin-bottom: 0; }
   .timeline-item .time { font-weight: 600; color: var(--accent-gold); width: 45%; text-align: right; padding-right: 20px; font-size: 15px; text-shadow: 0 0 5px rgba(247, 242, 235, 0.95); }
   .timeline-item .event { font-family: var(--font-serif); font-size: 19px; width: 45%; padding-left: 20px; text-shadow: 0 0 5px rgba(247, 242, 235, 0.95); }
@@ -564,53 +561,52 @@
     <div class="raices-bg">
       <svg viewBox="0 0 400 700" preserveAspectRatio="none">
 
-        <!-- RAÍZ IZQUIERDA -->
+        <!-- RAÍZ IZQUIERDA (se une con la derecha en 200, 665) -->
         <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 0 0 C 22 55, -6 125, 16 195 C 36 265, -4 335, 18 405 C 38 475, -2 545, 18 615 C 30 662, 68 688, 132 692 C 166 694, 188 678, 200 688" />
+              d="M 0 0 C 22 52, -6 120, 16 188 C 36 256, -4 324, 18 392 C 38 460, -2 528, 18 596 C 30 640, 68 665, 132 668 C 166 670, 188 656, 200 665" />
 
-        <!-- RAÍZ DERECHA -->
+        <!-- RAÍZ DERECHA (se une con la izquierda en 200, 665) -->
         <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 400 0 C 378 55, 406 125, 384 195 C 364 265, 404 335, 382 405 C 362 475, 402 545, 382 615 C 370 662, 332 688, 268 692 C 234 694, 212 678, 200 688" />
+              d="M 400 0 C 378 52, 406 120, 384 188 C 364 256, 404 324, 382 392 C 362 460, 402 528, 382 596 C 370 640, 332 665, 268 668 C 234 670, 212 656, 200 665" />
 
-        <!-- ENTRELAZADO TIPO ADN -->
+        <!-- ENTRELAZADO TIPO ADN (parte de 200, 665 hasta 200, 125) -->
         <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 688 C 212 662, 212 636, 200 610 C 188 584, 188 558, 200 532 C 212 506, 212 480, 200 454 C 188 428, 188 402, 200 376 C 212 350, 212 324, 200 298 C 188 272, 188 246, 200 220 C 212 194, 212 168, 200 142 C 194 122, 198 112, 200 105" />
+              d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 165, 200 140 C 195 130, 198 127, 200 125" />
 
         <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 688 C 188 662, 188 636, 200 610 C 212 584, 212 558, 200 532 C 188 506, 188 480, 200 454 C 212 428, 212 402, 200 376 C 188 350, 188 324, 200 298 C 212 272, 212 246, 200 220 C 188 194, 188 168, 200 142 C 206 122, 202 112, 200 105" />
+              d="M 200 665 C 188 640, 188 615, 200 590 C 212 565, 212 540, 200 515 C 188 490, 188 465, 200 440 C 212 415, 212 390, 200 365 C 188 340, 188 315, 200 290 C 212 265, 212 240, 200 215 C 188 190, 188 165, 200 140 C 205 130, 202 127, 200 125" />
 
         <!-- RAMAS Y HOJAS LATERALES IZQUIERDA -->
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 10 115 Q 20 111 28 119" style="--delay: 0.55s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 195 C 27 185, 36 192, 29 202 C 24 203, 19 200, 16 195 Z" style="--delay: 0.8s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 290 Q 27 286 34 295" style="--delay: 1.0s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 405 C 29 395, 38 402, 31 412 C 26 413, 21 410, 18 405 Z" style="--delay: 1.25s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 14 510 Q 25 506 32 515" style="--delay: 1.4s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 615 C 29 605, 38 612, 31 622 C 26 623, 21 620, 18 615 Z" style="--delay: 1.55s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 10 110 Q 20 106 28 114" style="--delay: 0.55s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 188 C 27 178, 36 185, 29 195 C 24 196, 19 193, 16 188 Z" style="--delay: 0.8s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 280 Q 27 276 34 285" style="--delay: 1.0s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 392 C 29 382, 38 389, 31 399 C 26 400, 21 397, 18 392 Z" style="--delay: 1.25s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 14 495 Q 25 491 32 500" style="--delay: 1.4s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 596 C 29 586, 38 593, 31 603 C 26 604, 21 601, 18 596 Z" style="--delay: 1.55s;" />
 
         <!-- RAMAS Y HOJAS LATERALES DERECHA -->
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 390 115 Q 380 111 372 119" style="--delay: 0.55s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 195 C 373 185, 364 192, 371 202 C 376 203, 381 200, 384 195 Z" style="--delay: 0.8s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 290 Q 373 286 366 295" style="--delay: 1.0s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 405 C 371 395, 362 402, 369 412 C 374 413, 379 410, 382 405 Z" style="--delay: 1.25s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 386 510 Q 375 506 368 515" style="--delay: 1.4s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 615 C 371 605, 362 612, 369 622 C 374 623, 379 620, 382 615 Z" style="--delay: 1.55s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 390 110 Q 380 106 372 114" style="--delay: 0.55s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 188 C 373 178, 364 185, 371 195 C 376 196, 381 193, 384 188 Z" style="--delay: 0.8s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 280 Q 373 276 366 285" style="--delay: 1.0s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 392 C 371 382, 362 389, 369 399 C 374 400, 379 397, 382 392 Z" style="--delay: 1.25s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 386 495 Q 375 491 368 500" style="--delay: 1.4s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 596 C 371 586, 362 593, 369 603 C 374 604, 379 601, 382 596 Z" style="--delay: 1.55s;" />
 
         <!-- RAMAS EN LAS HÉLICES CENTRALES -->
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 636 Q 217 631 223 640" style="--delay: 2.15s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 480 Q 183 475 177 484" style="--delay: 2.5s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 324 Q 217 319 223 328" style="--delay: 2.85s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 168 Q 183 163 177 172" style="--delay: 3.15s;" />
-      </svg>
-    </div>
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 615 Q 217 610 223 619" style="--delay: 2.15s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 465 Q 183 460 177 469" style="--delay: 2.5s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 315 Q 217 310 223 319" style="--delay: 2.85s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 165 Q 183 160 177 169" style="--delay: 3.15s;" />
 
-    <div class="flor-wrap">
-      <svg viewBox="-50 -46 100 48">
-        <path class="petalo" style="--i: 0;" d="M 0 0 C -13 -12, -12 -30, 0 -42 C 12 -30, 13 -12, 0 0 Z" />
-        <path class="petalo" style="--i: 1;" d="M 0 0 C -22 -4, -34 -16, -26 -30 C -14 -24, -8 -12, 0 0 Z" />
-        <path class="petalo" style="--i: 2;" d="M 0 0 C 22 -4, 34 -16, 26 -30 C 14 -24, 8 -12, 0 0 Z" />
-        <path class="petalo" style="--i: 3;" d="M 0 0 C -18 3, -30 -3, -25 -15 C -15 -15, -7 -9, 0 0 Z" />
-        <path class="petalo" style="--i: 4;" d="M 0 0 C 18 3, 30 -3, 25 -15 C 15 -15, 7 -9, 0 0 Z" />
-        <circle class="flor-centro" cx="0" cy="-4" r="3.6" />
+        <!-- FLOR SOLDADA EXACTAMENTE A LA PUNTA (200, 125) -->
+        <g class="flor-grupo" transform="translate(200, 125)">
+          <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 0;" d="M 0 0 C -15 -14, -14 -34, 0 -48 C 14 -34, 15 -14, 0 0 Z" />
+          <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 1;" d="M 0 0 C -26 -5, -40 -19, -31 -35 C -17 -28, -9 -14, 0 0 Z" />
+          <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 2;" d="M 0 0 C 26 -5, 40 -19, 31 -35 C 17 -28, 9 -14, 0 0 Z" />
+          <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 3;" d="M 0 0 C -21 3, -35 -4, -29 -18 C -18 -18, -8 -10, 0 0 Z" />
+          <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 4;" d="M 0 0 C 21 3, 35 -4, 29 -18 C 18 -18, 8 -10, 0 0 Z" />
+          <circle class="flor-centro" cx="0" cy="-5" r="4" />
+        </g>
       </svg>
     </div>
 
@@ -818,3 +814,4 @@
 
 </body>
 </html>
+
