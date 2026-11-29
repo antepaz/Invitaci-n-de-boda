@@ -176,7 +176,7 @@
   }
 
   /* =========================================
-     CONTENIDO DE LA INVITACIÓN (100dvh + fondo sólido)
+     CONTENIDO DE LA INVITACIÓN
      ========================================= */
   .invitation-container {
     height: 100vh;
@@ -243,15 +243,27 @@
   .countdown-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #888; }
 
   /* ================================
-     🌿 SLIDE ITINERARIO: RAÍCES ENTRELAZADAS + FLOR
+     🌿 SLIDE ITINERARIO: CAJA FIJA ESTABLE (SIN ESTIRARSE AL CAMBIAR LA BARRA)
      ================================ */
+  .itinerario-stage {
+    position: relative;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+  }
+
   .raices-bg {
     position: absolute;
-    inset: 15px;
+    inset: 0;
     z-index: 1;
     pointer-events: none;
     opacity: 0.5;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .raices-bg svg {
@@ -301,10 +313,10 @@
 
   @keyframes drawPath { to { stroke-dashoffset: 0; } }
 
-  /* Flor anclada exactamente al punto superior donde se unen las raíces */
+  /* 128 / 700 = 18.2857% dentro del alto fijo de 620px -> 113.37px */
   .flor-wrap {
     position: absolute;
-    top: calc(15px + 18.28%);
+    top: 113px;
     left: 50%;
     transform: translate(-50%, -94%);
     width: 78px;
@@ -574,67 +586,68 @@
   </section>
 
   <section class="slide slide-schedule slide-marco">
+    <div class="itinerario-stage">
+      <div class="raices-bg" id="raicesBg">
+        <svg viewBox="0 0 400 700" preserveAspectRatio="none">
 
-    <div class="raices-bg" id="raicesBg">
-      <svg viewBox="0 0 400 700" preserveAspectRatio="none">
+          <!-- RAÍZ IZQUIERDA (se une con la derecha en 200, 665) -->
+          <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
+                d="M 0 0 C 22 52, -6 120, 16 188 C 36 256, -4 324, 18 392 C 38 460, -2 528, 18 596 C 30 640, 68 665, 132 668 C 166 670, 188 656, 200 665" />
 
-        <!-- RAÍZ IZQUIERDA (se une con la derecha en 200, 665) -->
-        <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 0 0 C 22 52, -6 120, 16 188 C 36 256, -4 324, 18 392 C 38 460, -2 528, 18 596 C 30 640, 68 665, 132 668 C 166 670, 188 656, 200 665" />
+          <!-- RAÍZ DERECHA (se une con la izquierda en 200, 665) -->
+          <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
+                d="M 400 0 C 378 52, 406 120, 384 188 C 364 256, 404 324, 382 392 C 362 460, 402 528, 382 596 C 370 640, 332 665, 268 668 C 234 670, 212 656, 200 665" />
 
-        <!-- RAÍZ DERECHA (se une con la izquierda en 200, 665) -->
-        <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 400 0 C 378 52, 406 120, 384 188 C 364 256, 404 324, 382 392 C 362 460, 402 528, 382 596 C 370 640, 332 665, 268 668 C 234 670, 212 656, 200 665" />
+          <!-- ENTRELAZADO TIPO ADN (se unen ambos trazos en 200, 128) -->
+          <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
+                d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 165, 200 142 C 197 134, 200 130, 200 128" />
 
-        <!-- ENTRELAZADO TIPO ADN (se unen ambos trazos en 200, 128) -->
-        <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 165, 200 142 C 197 134, 200 130, 200 128" />
+          <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
+                d="M 200 665 C 188 640, 188 615, 200 590 C 212 565, 212 540, 200 515 C 188 490, 188 465, 200 440 C 212 415, 212 390, 200 365 C 188 340, 188 315, 200 290 C 212 265, 212 240, 200 215 C 188 190, 188 165, 200 142 C 203 134, 200 130, 200 128" />
 
-        <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 665 C 188 640, 188 615, 200 590 C 212 565, 212 540, 200 515 C 188 490, 188 465, 200 440 C 212 415, 212 390, 200 365 C 188 340, 188 315, 200 290 C 212 265, 212 240, 200 215 C 188 190, 188 165, 200 142 C 203 134, 200 130, 200 128" />
+          <!-- RAMAS Y HOJAS LATERALES IZQUIERDA -->
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 10 110 Q 20 106 28 114" style="--delay: 0.55s;" />
+          <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 188 C 27 178, 36 185, 29 195 C 24 196, 19 193, 16 188 Z" style="--delay: 0.8s;" />
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 280 Q 27 276 34 285" style="--delay: 1.0s;" />
+          <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 392 C 29 382, 38 389, 31 399 C 26 400, 21 397, 18 392 Z" style="--delay: 1.25s;" />
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 14 495 Q 25 491 32 500" style="--delay: 1.4s;" />
+          <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 596 C 29 586, 38 593, 31 603 C 26 604, 21 601, 18 596 Z" style="--delay: 1.55s;" />
 
-        <!-- RAMAS Y HOJAS LATERALES IZQUIERDA -->
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 10 110 Q 20 106 28 114" style="--delay: 0.55s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 188 C 27 178, 36 185, 29 195 C 24 196, 19 193, 16 188 Z" style="--delay: 0.8s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 280 Q 27 276 34 285" style="--delay: 1.0s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 392 C 29 382, 38 389, 31 399 C 26 400, 21 397, 18 392 Z" style="--delay: 1.25s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 14 495 Q 25 491 32 500" style="--delay: 1.4s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 596 C 29 586, 38 593, 31 603 C 26 604, 21 601, 18 596 Z" style="--delay: 1.55s;" />
+          <!-- RAMAS Y HOJAS LATERALES DERECHA -->
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 390 110 Q 380 106 372 114" style="--delay: 0.55s;" />
+          <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 188 C 373 178, 364 185, 371 195 C 376 196, 381 193, 384 188 Z" style="--delay: 0.8s;" />
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 280 Q 373 276 366 285" style="--delay: 1.0s;" />
+          <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 392 C 371 382, 362 389, 369 399 C 374 400, 379 397, 382 392 Z" style="--delay: 1.25s;" />
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 386 495 Q 375 491 368 500" style="--delay: 1.4s;" />
+          <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 596 C 371 586, 362 593, 369 603 C 374 604, 379 601, 382 596 Z" style="--delay: 1.55s;" />
 
-        <!-- RAMAS Y HOJAS LATERALES DERECHA -->
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 390 110 Q 380 106 372 114" style="--delay: 0.55s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 188 C 373 178, 364 185, 371 195 C 376 196, 381 193, 384 188 Z" style="--delay: 0.8s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 280 Q 373 276 366 285" style="--delay: 1.0s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 392 C 371 382, 362 389, 369 399 C 374 400, 379 397, 382 392 Z" style="--delay: 1.25s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 386 495 Q 375 491 368 500" style="--delay: 1.4s;" />
-        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 596 C 371 586, 362 593, 369 603 C 374 604, 379 601, 382 596 Z" style="--delay: 1.55s;" />
+          <!-- RAMAS EN LAS HÉLICES CENTRALES -->
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 615 Q 217 610 223 619" style="--delay: 2.15s;" />
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 465 Q 183 460 177 469" style="--delay: 2.5s;" />
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 315 Q 217 310 223 319" style="--delay: 2.85s;" />
+          <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 165 Q 183 160 177 169" style="--delay: 3.15s;" />
+        </svg>
+      </div>
 
-        <!-- RAMAS EN LAS HÉLICES CENTRALES -->
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 615 Q 217 610 223 619" style="--delay: 2.15s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 465 Q 183 460 177 469" style="--delay: 2.5s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 315 Q 217 310 223 319" style="--delay: 2.85s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 165 Q 183 160 177 169" style="--delay: 3.15s;" />
-      </svg>
-    </div>
+      <div class="flor-wrap" id="florWrap">
+        <svg viewBox="-50 -48 100 50">
+          <path class="petalo" style="--i: 0;" d="M 0 0 C -15 -14, -14 -34, 0 -48 C 14 -34, 15 -14, 0 0 Z" />
+          <path class="petalo" style="--i: 1;" d="M 0 0 C -26 -5, -40 -19, -31 -35 C -17 -28, -9 -14, 0 0 Z" />
+          <path class="petalo" style="--i: 2;" d="M 0 0 C 26 -5, 40 -19, 31 -35 C 17 -28, 9 -14, 0 0 Z" />
+          <path class="petalo" style="--i: 3;" d="M 0 0 C -21 3, -35 -4, -29 -18 C -18 -18, -8 -10, 0 0 Z" />
+          <path class="petalo" style="--i: 4;" d="M 0 0 C 21 3, 35 -4, 29 -18 C 18 -18, 8 -10, 0 0 Z" />
+          <circle class="flor-centro" cx="0" cy="-5" r="4" />
+        </svg>
+      </div>
 
-    <div class="flor-wrap" id="florWrap">
-      <svg viewBox="-50 -48 100 50">
-        <path class="petalo" style="--i: 0;" d="M 0 0 C -15 -14, -14 -34, 0 -48 C 14 -34, 15 -14, 0 0 Z" />
-        <path class="petalo" style="--i: 1;" d="M 0 0 C -26 -5, -40 -19, -31 -35 C -17 -28, -9 -14, 0 0 Z" />
-        <path class="petalo" style="--i: 2;" d="M 0 0 C 26 -5, 40 -19, 31 -35 C 17 -28, 9 -14, 0 0 Z" />
-        <path class="petalo" style="--i: 3;" d="M 0 0 C -21 3, -35 -4, -29 -18 C -18 -18, -8 -10, 0 0 Z" />
-        <path class="petalo" style="--i: 4;" d="M 0 0 C 21 3, 35 -4, 29 -18 C 18 -18, 8 -10, 0 0 Z" />
-        <circle class="flor-centro" cx="0" cy="-5" r="4" />
-      </svg>
-    </div>
+      <h2 class="schedule-title fade-up">Itinerario</h2>
 
-    <h2 class="schedule-title fade-up">Itinerario</h2>
-
-    <div class="timeline fade-up delay-1">
-      <div class="timeline-item"><div class="time">5:00 PM</div><div class="event">Llegada de Invitados</div></div>
-      <div class="timeline-item"><div class="time">6:00 PM</div><div class="event">Ceremonia</div></div>
-      <div class="timeline-item"><div class="time">7:00 PM</div><div class="event">Cóctel de Bienvenida</div></div>
-      <div class="timeline-item"><div class="time">8:00 PM</div><div class="event">Cena y Baile</div></div>
+      <div class="timeline fade-up delay-1">
+        <div class="timeline-item"><div class="time">5:00 PM</div><div class="event">Llegada de Invitados</div></div>
+        <div class="timeline-item"><div class="time">6:00 PM</div><div class="event">Ceremonia</div></div>
+        <div class="timeline-item"><div class="time">7:00 PM</div><div class="event">Cóctel de Bienvenida</div></div>
+        <div class="timeline-item"><div class="time">8:00 PM</div><div class="event">Cena y Baile</div></div>
+      </div>
     </div>
   </section>
 
