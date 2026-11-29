@@ -243,7 +243,7 @@
   .countdown-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #888; }
 
   /* ================================
-     🌿 SLIDE ITINERARIO: RAÍCES + FLOR CON RESIZE OBSERVER
+     🌿 SLIDE ITINERARIO: RAÍCES ENTRELAZADAS + FLOR
      ================================ */
   .raices-bg {
     position: absolute;
@@ -301,11 +301,12 @@
 
   @keyframes drawPath { to { stroke-dashoffset: 0; } }
 
+  /* Flor anclada exactamente al punto superior donde se unen las raíces */
   .flor-wrap {
     position: absolute;
-    top: 100px;
+    top: calc(15px + 18.28%);
     left: 50%;
-    transform: translate(-50%, -100%);
+    transform: translate(-50%, -94%);
     width: 78px;
     z-index: 2;
     pointer-events: none;
@@ -575,7 +576,7 @@
   <section class="slide slide-schedule slide-marco">
 
     <div class="raices-bg" id="raicesBg">
-      <svg id="raicesSvg" viewBox="0 0 400 700" preserveAspectRatio="none">
+      <svg viewBox="0 0 400 700" preserveAspectRatio="none">
 
         <!-- RAÍZ IZQUIERDA (se une con la derecha en 200, 665) -->
         <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
@@ -586,7 +587,7 @@
               d="M 400 0 C 378 52, 406 120, 384 188 C 364 256, 404 324, 382 392 C 362 460, 402 528, 382 596 C 370 640, 332 665, 268 668 C 234 670, 212 656, 200 665" />
 
         <!-- ENTRELAZADO TIPO ADN (se unen ambos trazos en 200, 128) -->
-        <path id="talloCentro" class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
+        <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
               d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 165, 200 142 C 197 134, 200 130, 200 128" />
 
         <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
@@ -692,33 +693,6 @@
 </div>
 
 <script>
-  function sincronizarFlor() {
-    const bg = document.getElementById('raicesBg');
-    const path = document.getElementById('talloCentro');
-    const flor = document.getElementById('florWrap');
-    if (!bg || !path || !flor) return;
-
-    const totalLen = path.getTotalLength();
-    const pt = path.getPointAtLength(totalLen);
-    const matrix = path.getScreenCTM();
-    const bgRect = bg.getBoundingClientRect();
-    if (!matrix || !bgRect.height) return;
-
-    const screenPt = pt.matrixTransform(matrix);
-    flor.style.top = (screenPt.y - bgRect.top + 17) + 'px';
-  }
-
-  const bgElement = document.getElementById('raicesBg');
-  if (bgElement && typeof ResizeObserver !== 'undefined') {
-    const ro = new ResizeObserver(() => requestAnimationFrame(sincronizarFlor));
-    ro.observe(bgElement);
-  }
-  requestAnimationFrame(() => requestAnimationFrame(sincronizarFlor));
-  window.addEventListener('resize', () => requestAnimationFrame(sincronizarFlor));
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => requestAnimationFrame(sincronizarFlor));
-  }
-
   let pressTimer;
   let isPressing = false;
   let isOpening = false;
@@ -769,7 +743,6 @@
       hint.style.display = 'none';
       document.body.style.overflow = 'auto';
       document.getElementById('scrollContainer').style.overflowY = 'scroll';
-      requestAnimationFrame(sincronizarFlor);
     }, 2550);
 
     setTimeout(() => {
@@ -851,12 +824,7 @@
   const observerOptions = { root: document.getElementById('scrollContainer'), rootMargin: '0px', threshold: 0.5 };
   const slideObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        if (entry.target.classList.contains('slide-schedule')) {
-          requestAnimationFrame(sincronizarFlor);
-        }
-      }
+      if (entry.isIntersecting) entry.target.classList.add('active');
     });
   }, observerOptions);
   slides.forEach(slide => slideObserver.observe(slide));
@@ -864,6 +832,7 @@
 
 </body>
 </html>
+
 
 
 
