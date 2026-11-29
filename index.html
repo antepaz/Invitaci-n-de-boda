@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriella & Zachary | Nuestra Boda</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-cream: #f7f2eb;
+    --text-dark: #2c2323;
+    --accent-red: #7b1c2b;
+    --accent-gold: #b88e48;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --font-script: 'Great Vibes', cursive;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  /* =========================================
+     SOBRE CON DESAPARICIÓN PROGRESIVA AL ABRIR
+     ========================================= */
+  #envelope-wrapper {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; flex-direction: column;
+    background-color: transparent;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    will-change: opacity;
+  }
+
+  .envelope-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 10;
+    overflow: visible;
+  }
+
+  .flap {
+    transition: transform 2.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 2.35s ease-out 0.15s;
+    transform-box: view-box;
+    will-change: transform, opacity;
+  }
+
+  .flap-top {
+    transform-origin: 50% 0%;
+  }
+  .flap-bottom {
+    transform-origin: 50% 100%;
+  }
+  .flap-left {
+    transform-origin: 0% 50%;
+  }
+  .flap-right {
+    transform-origin: 100% 50%;
+  }
+
+  /* Se abren un tramo y se disuelven progresivamente sin recorrer toda la pantalla */
+  #envelope-wrapper.open .flap-top {
+    transform: translate3d(0, -34%, 40px) rotateX(36deg) scale(0.96);
+    opacity: 0;
+  }
+  #envelope-wrapper.open .flap-bottom {
+    transform: translate3d(0, 34%, 40px) rotateX(-36deg) scale(0.96);
+    opacity: 0;
+  }
+  #envelope-wrapper.open .flap-left {
+    transform: translate3d(-34%, 0, 40px) rotateY(36deg) scale(0.96);
+    opacity: 0;
+  }
+  #envelope-wrapper.open .flap-right {
+    transform: translate3d(34%, 0, 40px) rotateY(-36deg) scale(0.96);
+    opacity: 0;
+  }
+
+  /* =========================================
+     SELLO ORIGINAL
+     ========================================= */
+  .giant-seal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 140px; height: 140px;
+    background: var(--accent-red); border: 2px solid rgba(184, 142, 72, 0.7);
+    border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 0 4px rgba(184, 142, 72, 0.15), inset 0 0 15px rgba(0,0,0,0.3);
+    z-index: 10002; cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.3s ease, box-shadow 0.2s ease;
+    user-select: none; -webkit-touch-callout: none;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .giant-seal.pressing {
+    transform: translate(-50%, -50%) scale(0.95);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 20px rgba(184, 142, 72, 0.4), inset 0 0 20px rgba(0,0,0,0.4);
+  }
+
+  .seal-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  .seal-text {
+    position: relative; z-index: 2;
+    color: #fff; font-family: var(--font-serif); font-style: italic; font-size: 40px;
+    letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  /* Circunferencia exacta para r="44": 2 * pi * 44 = 276.46 */
+  .progress-ring {
+    stroke-dasharray: 276.46;
+    stroke-dashoffset: 276.46;
+    stroke-opacity: 0;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+    will-change: stroke-dashoffset, stroke-opacity;
+  }
+
+  .giant-seal.pressing .progress-ring {
+    stroke-opacity: 1;
+    animation: fillRing 1.5s linear forwards;
+  }
+
+  @keyframes fillRing {
+    0% { stroke-dashoffset: 276.46; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  .tap-hint {
+    position: fixed; top: calc(50% + 100px); left: 50%; transform: translateX(-50%);
+    color: #888; font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    animation: pulse 2s infinite; z-index: 10002; text-align: center; width: 100%;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  .giant-seal.hidden { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+  .tap-hint.hidden {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+  }
+
+  /* Luz dorada por debajo de las solapas (.envelope-svg tiene z-index: 10) */
+  .flash-effect {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(
+        ellipse 42% 58% at 50% 52%,
+        rgba(255, 253, 235, 1) 0%,
+        rgba(255, 224, 130, 0.95) 35%,
+        rgba(225, 172, 72, 0.55) 65%,
+        transparent 85%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 215, 110, 0.85) 0%,
+        rgba(184, 142, 72, 0.35) 50%,
+        transparent 80%
+      );
+    z-index: 5; opacity: 0; pointer-events: none; display: none;
+    transform: scale(0.25);
+    will-change: transform, opacity;
+  }
+  .flash-effect.active {
+    display: block;
+    animation: goldenBeam 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  }
+  @keyframes goldenBeam {
+    0% { opacity: 0; transform: scale(0.25); }
+    35% { opacity: 1; transform: scale(1.15); }
+    70% { opacity: 0.72; transform: scale(1.65); }
+    100% { opacity: 0; transform: scale(2.2); }
+  }
+
+  /* =========================================
+     CONTENIDO DE LA INVITACIÓN
+     ========================================= */
+  .invitation-container { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; background-color: var(--bg-cream); position: relative; }
+  .invitation-container::-webkit-scrollbar { display: none; }
+
+  .slide { height: 100vh; width: 100vw; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 20px; position: relative; overflow: hidden; text-align: center; z-index: 2; }
+
+  .slide-marco::before {
+    content: ''; position: absolute; inset: 15px; border: 1px solid rgba(184, 142, 72, 0.4);
+    pointer-events: none; z-index: 5; transition: opacity 1s ease; opacity: 0;
+  }
+  .slide-marco::after {
+    content: ''; position: absolute; top: 15px; right: 15px; width: 30px; height: 30px;
+    border-top: 1px solid rgba(184, 142, 72, 0.6); border-right: 1px solid rgba(184, 142, 72, 0.6);
+    pointer-events: none; z-index: 6; opacity: 0; transition: opacity 1s ease;
+  }
+  .slide.active.slide-marco::before, .slide.active.slide-marco::after { opacity: 1; }
+
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+  .slide.active .fade-up { opacity: 1; transform: translateY(0); }
+  .slide.active .delay-1 { transition-delay: 0.2s; }
+  .slide.active .delay-2 { transition-delay: 0.4s; }
+  .slide.active .delay-3 { transition-delay: 0.6s; }
+
+  .cover-content { padding-bottom: 80px; }
+  .cover-subtitle { font-size: 13px; letter-spacing: 5px; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 20px; }
+  .cover-names { font-family: var(--font-script); font-size: clamp(60px, 15vw, 90px); line-height: 1; color: var(--accent-red); margin-bottom: 20px; }
+  .cover-date { font-family: var(--font-serif); font-size: 22px; font-style: italic; color: var(--text-dark); }
+
+  .scroll-hint { position: absolute; bottom: 20px; left: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dark); z-index: 100; }
+  .scroll-hint span { font-size: 18px; color: var(--accent-gold); animation: bounce 2s infinite; }
+  @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+
+  .invite-text { font-size: 15px; line-height: 1.8; max-width: 400px; margin-bottom: 40px; color: #555; font-weight: 300; position: relative; z-index: 2; }
+
+  .countdown-title { font-family: var(--font-serif); font-size: 20px; font-style: italic; margin-bottom: 20px; color: var(--accent-red); position: relative; z-index: 2; }
+  .countdown { display: flex; gap: 25px; justify-content: center; margin-bottom: 30px; position: relative; z-index: 2; }
+  .countdown-box { display: flex; flex-direction: column; align-items: center; }
+  .countdown-number { font-family: var(--font-serif); font-size: 45px; font-weight: 400; color: var(--text-dark); line-height: 1; margin-bottom: 8px; }
+  .countdown-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #888; }
+
+  /* ================================
+     🌿 SLIDE ITINERARIO: RAÍCES SVG
+     ================================ */
+  .raices-bg {
+    position: absolute;
+    inset: 15px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.45;
+    overflow: hidden;
+  }
+
+  .raices-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .raices-bg .raiz,
+  .raices-bg .rama,
+  .raices-bg .hoja {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+
+  .raices-bg .raiz {
+    fill: none;
+    stroke: var(--accent-gold);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .raices-bg .raiz-centro { stroke-width: 2.1; }
+
+  .raices-bg .rama {
+    fill: none;
+    stroke: var(--accent-gold);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+  }
+
+  .raices-bg .hoja {
+    fill: rgba(184, 142, 72, 0.24);
+    stroke: var(--accent-gold);
+    stroke-width: 1.05;
+    stroke-linejoin: round;
+  }
+
+  .slide.active .raices-bg .raiz-lat { animation: drawPath 1.75s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards; }
+  .slide.active .raices-bg .raiz-centro { animation: drawPath 1.5s cubic-bezier(0.4, 0, 0.2, 1) 1.9s forwards; }
+  .slide.active .raices-bg .rama,
+  .slide.active .raices-bg .hoja {
+    animation: drawPath 0.45s ease-out forwards;
+    animation-delay: var(--delay, 0.5s);
+  }
+
+  @keyframes drawPath { to { stroke-dashoffset: 0; } }
+
+  .flor-wrap {
+    position: absolute;
+    top: calc(15px + (100% - 30px) * (105 / 700));
+    left: 50%;
+    transform: translate(-50%, -100%);
+    width: 84px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .flor-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  .flor-wrap .petalo {
+    fill: rgba(184, 142, 72, 0.25);
+    stroke: var(--accent-gold);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  .flor-wrap .flor-centro {
+    fill: var(--accent-gold);
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+  }
+
+  .slide.active .flor-wrap .petalo {
+    animation: bloomFlower 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: calc(3.35s + var(--i, 0) * 0.07s);
+  }
+
+  .slide.active .flor-wrap .flor-centro {
+    animation: bloomCenter 0.4s ease-out 3.75s forwards;
+  }
+
+  @keyframes bloomFlower {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes bloomCenter {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 0.85; transform: scale(1); }
+  }
+
+  .schedule-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    color: var(--accent-red);
+    margin-bottom: 40px;
+    margin-top: 25px;
+    position: relative;
+    z-index: 3;
+    text-shadow: 0 0 10px rgba(247, 242, 235, 0.95), 0 0 20px rgba(247, 242, 235, 0.9);
+  }
+
+  .timeline { position: relative; width: 100%; max-width: 320px; margin: 0 auto; text-align: left; z-index: 3; }
+  .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.1); transform: translateX(-50%); }
+  .timeline-item { position: relative; margin-bottom: 35px; display: flex; justify-content: space-between; align-items: center; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-item .time { font-weight: 600; color: var(--accent-gold); width: 45%; text-align: right; padding-right: 20px; font-size: 15px; text-shadow: 0 0 5px rgba(247, 242, 235, 0.95); }
+  .timeline-item .event { font-family: var(--font-serif); font-size: 19px; width: 45%; padding-left: 20px; text-shadow: 0 0 5px rgba(247, 242, 235, 0.95); }
+  .timeline-item::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold); box-shadow: 0 0 0 3px var(--bg-cream); }
+
+  /* =========================================
+     👔 SLIDE CÓDIGO DE VESTIMENTA
+     ========================================= */
+  .dresscode-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 320px;
+    height: 320px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(184, 142, 72, 0.14) 0%, rgba(123, 28, 43, 0.05) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .dresscode-content {
+    position: relative;
+    z-index: 2;
+    max-width: 390px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dresscode-emblem {
+    width: 58px;
+    height: 28px;
+    margin-bottom: 12px;
+    color: var(--accent-gold);
+  }
+
+  .dresscode-emblem svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .dresscode-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    color: var(--accent-red);
+    margin-bottom: 8px;
+  }
+
+  .dresscode-style {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--accent-gold);
+    margin-bottom: 16px;
+  }
+
+  .dresscode-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #555;
+    font-weight: 300;
+    margin-bottom: 28px;
+    max-width: 340px;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .swatch-card {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(184, 142, 72, 0.28);
+    border-radius: 10px;
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(44, 35, 35, 0.04);
+  }
+
+  .swatch-color {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .swatch-black { background: #1c1919; }
+  .swatch-white { background: #ffffff; border: 1px solid #dfd7cb; }
+  .swatch-wine { background: #5e1421; }
+  .swatch-red { background: #b8252d; }
+
+  .swatch-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+
+  /* Ubicación */
+  .location-title { font-family: var(--font-serif); font-size: 32px; color: var(--accent-red); margin-bottom: 15px; position: relative; z-index: 2; }
+  .location-address { font-size: 15px; margin-bottom: 25px; line-height: 1.6; font-weight: 300; position: relative; z-index: 2; }
+  .btn-maps { display: inline-block; background: var(--accent-gold); color: #fff; text-decoration: none; padding: 12px 25px; border-radius: 30px; font-weight: 600; font-size: 12px; letter-spacing: 1px; margin-bottom: 30px; transition: background 0.3s; text-transform: uppercase; position: relative; z-index: 2; }
+  .btn-maps:hover { background: #9a763a; }
+  .rsvp-box { background: #fff; padding: 30px 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 350px; margin: 0 auto; border: 1px solid #eee; position: relative; z-index: 2; }
+  .rsvp-title { font-family: var(--font-serif); font-size: 24px; color: var(--accent-red); margin-bottom: 10px; }
+  .rsvp-text { font-size: 13px; margin-bottom: 20px; color: #666; }
+  .rsvp-input { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 6px; font-family: var(--font-sans); font-size: 15px; margin-bottom: 15px; text-align: center; outline: none; transition: border 0.3s; }
+  .rsvp-input:focus { border-color: var(--accent-gold); }
+  .btn-rsvp { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--accent-red); color: #fff; text-decoration: none; padding: 15px 30px; border-radius: 6px; font-weight: 600; font-size: 14px; width: 100%; transition: background 0.3s; border: none; cursor: pointer; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 1px; }
+  .btn-rsvp:hover { background: #5c131f; }
+  .btn-rsvp svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .studio-credit {
+    margin-top: 18px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(184, 142, 72, 0.75);
+    position: relative;
+    z-index: 2;
+  }
+
+  #slide-1-anim { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .petal { position: absolute; background: #e88b8b; border-radius: 15px 0 15px 0; opacity: 0.6; animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.6; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+  .cover-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80vw; height: 80vw; background: radial-gradient(circle, rgba(184,142,72,0.1) 0%, transparent 60%); border-radius: 50%; animation: pulseGlow 4s ease-in-out infinite alternate; }
+  @keyframes pulseGlow { 0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; } 100% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; } }
+
+  #slide-2-anim { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .sparkle { position: absolute; background: var(--accent-gold); border-radius: 50%; box-shadow: 0 0 8px 2px rgba(184, 142, 72, 0.6); opacity: 0; animation: fallSparkle linear infinite; }
+  @keyframes fallSparkle {
+    0% { transform: translateY(-10vh) scale(1); opacity: 1; }
+    65% { opacity: 0.55; }
+    100% { transform: translateY(110vh) scale(0.45); opacity: 0; }
+  }
+
+  #slide-4-anim { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .gold-leaf { position: absolute; background: var(--accent-gold); border-radius: 50% 0 50% 50%; opacity: 0; animation: floatLeaf linear infinite; }
+  @keyframes floatLeaf { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.4; } 90% { opacity: 0.4; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div id="envelope-wrapper">
+  <div class="flash-effect" id="flashEffect"></div>
+
+  <svg class="envelope-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <polygon class="flap flap-left" points="0,0 0,100 50,50" fill="#e8dcca" stroke="#c4b49d" stroke-width="0.25"/>
+    <polygon class="flap flap-right" points="100,0 100,100 50,50" fill="#e8dcca" stroke="#c4b49d" stroke-width="0.25"/>
+    <polygon class="flap flap-bottom" points="0,100 100,100 50,50" fill="#dfd2bf" stroke="#c4b49d" stroke-width="0.25"/>
+    <polygon class="flap flap-top" points="0,0 100,0 50,50" fill="#ebdfce" stroke="#c4b49d" stroke-width="0.25"/>
+  </svg>
+</div>
+
+<div class="giant-seal" id="seal"
+     onmousedown="startPress()" onmouseup="cancelPress()" onmouseleave="cancelPress()"
+     ontouchstart="startPress(event)" ontouchend="cancelPress()" ontouchcancel="cancelPress()" oncontextmenu="return false;">
+  <svg class="seal-svg" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1.5"/>
+    <circle class="progress-ring" cx="50" cy="50" r="44" fill="none" stroke="#e5be6b" stroke-width="3"/>
+  </svg>
+  <span class="seal-text">G&Z</span>
+</div>
+
+<div class="tap-hint" id="tapHint">Mantén presionado el sello</div>
+
+<div class="invitation-container" id="scrollContainer">
+
+  <section class="slide slide-cover active">
+    <div id="slide-1-anim"><div class="cover-glow"></div></div>
+    <div class="cover-content">
+      <div class="cover-subtitle fade-up">Nuestra Boda</div>
+      <div class="cover-names fade-up delay-1">Gabriella <br>&<br> Zachary</div>
+      <div class="cover-date fade-up delay-2">20 . 12 . 2026</div>
+    </div>
+    <div class="scroll-hint fade-up delay-3">Desliza para ver más <span>↓</span></div>
+  </section>
+
+  <section class="slide slide-invite slide-marco">
+    <div id="slide-2-anim"></div>
+    <div class="fade-up"><h2 style="font-family: var(--font-script); font-size: 50px; color: var(--accent-gold); margin-bottom: 10px;">Te invitamos</h2></div>
+    <p class="invite-text fade-up delay-1">Con la bendición de Dios y nuestros padres, queremos compartir contigo el día más importante de nuestras vidas. Acompáñanos a celebrar nuestro amor.</p>
+    <div class="fade-up delay-2">
+      <div class="countdown-title">La celebración comienza en:</div>
+      <div class="countdown" id="countdown">
+        <div class="countdown-box"><span class="countdown-number" id="days">00</span><span class="countdown-label">Días</span></div>
+        <div class="countdown-box"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Horas</span></div>
+        <div class="countdown-box"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Min</span></div>
+        <div class="countdown-box"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Seg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide slide-schedule slide-marco">
+
+    <div class="raices-bg">
+      <svg viewBox="0 0 400 700" preserveAspectRatio="none">
+
+        <!-- RAÍZ IZQUIERDA -->
+        <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
+              d="M 0 0 C 22 55, -6 125, 16 195 C 36 265, -4 335, 18 405 C 38 475, -2 545, 18 615 C 30 662, 68 688, 132 692 C 166 694, 188 678, 200 688" />
+
+        <!-- RAÍZ DERECHA -->
+        <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
+              d="M 400 0 C 378 55, 406 125, 384 195 C 364 265, 404 335, 382 405 C 362 475, 402 545, 382 615 C 370 662, 332 688, 268 692 C 234 694, 212 678, 200 688" />
+
+        <!-- ENTRELAZADO TIPO ADN -->
+        <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
+              d="M 200 688 C 212 662, 212 636, 200 610 C 188 584, 188 558, 200 532 C 212 506, 212 480, 200 454 C 188 428, 188 402, 200 376 C 212 350, 212 324, 200 298 C 188 272, 188 246, 200 220 C 212 194, 212 168, 200 142 C 194 122, 198 112, 200 105" />
+
+        <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
+              d="M 200 688 C 188 662, 188 636, 200 610 C 212 584, 212 558, 200 532 C 188 506, 188 480, 200 454 C 212 428, 212 402, 200 376 C 188 350, 188 324, 200 298 C 212 272, 212 246, 200 220 C 188 194, 188 168, 200 142 C 206 122, 202 112, 200 105" />
+
+        <!-- RAMAS Y HOJAS LATERALES IZQUIERDA -->
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 10 115 Q 20 111 28 119" style="--delay: 0.55s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 195 C 27 185, 36 192, 29 202 C 24 203, 19 200, 16 195 Z" style="--delay: 0.8s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 16 290 Q 27 286 34 295" style="--delay: 1.0s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 405 C 29 395, 38 402, 31 412 C 26 413, 21 410, 18 405 Z" style="--delay: 1.25s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 14 510 Q 25 506 32 515" style="--delay: 1.4s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 18 615 C 29 605, 38 612, 31 622 C 26 623, 21 620, 18 615 Z" style="--delay: 1.55s;" />
+
+        <!-- RAMAS Y HOJAS LATERALES DERECHA -->
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 390 115 Q 380 111 372 119" style="--delay: 0.55s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 195 C 373 185, 364 192, 371 202 C 376 203, 381 200, 384 195 Z" style="--delay: 0.8s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 384 290 Q 373 286 366 295" style="--delay: 1.0s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 405 C 371 395, 362 402, 369 412 C 374 413, 379 410, 382 405 Z" style="--delay: 1.25s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 386 510 Q 375 506 368 515" style="--delay: 1.4s;" />
+        <path class="hoja" pathLength="100" vector-effect="non-scaling-stroke" d="M 382 615 C 371 605, 362 612, 369 622 C 374 623, 379 620, 382 615 Z" style="--delay: 1.55s;" />
+
+        <!-- RAMAS EN LAS HÉLICES CENTRALES -->
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 636 Q 217 631 223 640" style="--delay: 2.15s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 480 Q 183 475 177 484" style="--delay: 2.5s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 324 Q 217 319 223 328" style="--delay: 2.85s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 168 Q 183 163 177 172" style="--delay: 3.15s;" />
+      </svg>
+    </div>
+
+    <div class="flor-wrap">
+      <svg viewBox="-50 -46 100 48">
+        <path class="petalo" style="--i: 0;" d="M 0 0 C -13 -12, -12 -30, 0 -42 C 12 -30, 13 -12, 0 0 Z" />
+        <path class="petalo" style="--i: 1;" d="M 0 0 C -22 -4, -34 -16, -26 -30 C -14 -24, -8 -12, 0 0 Z" />
+        <path class="petalo" style="--i: 2;" d="M 0 0 C 22 -4, 34 -16, 26 -30 C 14 -24, 8 -12, 0 0 Z" />
+        <path class="petalo" style="--i: 3;" d="M 0 0 C -18 3, -30 -3, -25 -15 C -15 -15, -7 -9, 0 0 Z" />
+        <path class="petalo" style="--i: 4;" d="M 0 0 C 18 3, 30 -3, 25 -15 C 15 -15, 7 -9, 0 0 Z" />
+        <circle class="flor-centro" cx="0" cy="-4" r="3.6" />
+      </svg>
+    </div>
+
+    <h2 class="schedule-title fade-up">Itinerario</h2>
+
+    <div class="timeline fade-up delay-1">
+      <div class="timeline-item"><div class="time">5:00 PM</div><div class="event">Llegada de Invitados</div></div>
+      <div class="timeline-item"><div class="time">6:00 PM</div><div class="event">Ceremonia</div></div>
+      <div class="timeline-item"><div class="time">7:00 PM</div><div class="event">Cóctel de Bienvenida</div></div>
+      <div class="timeline-item"><div class="time">8:00 PM</div><div class="event">Cena y Baile</div></div>
+    </div>
+  </section>
+
+  <section class="slide slide-dresscode slide-marco">
+    <div class="dresscode-glow"></div>
+    <div class="dresscode-content">
+      <div class="dresscode-emblem fade-up">
+        <svg viewBox="0 0 80 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" y1="18" x2="32" y2="18" opacity="0.7" />
+          <polygon points="40,8 48,18 40,28 32,18" />
+          <line x1="48" y1="18" x2="74" y2="18" opacity="0.7" />
+        </svg>
+      </div>
+      <h2 class="dresscode-title fade-up">Código de vestimenta</h2>
+      <div class="dresscode-style fade-up delay-1">Formal casual</div>
+      <p class="dresscode-text fade-up delay-1">Ven elegante y cómodo, sin excesos. Puedes jugar con estos tonos para armar tu outfit.</p>
+      <div class="swatch-grid fade-up delay-2">
+        <div class="swatch-card">
+          <span class="swatch-color swatch-black" aria-hidden="true"></span>
+          <span class="swatch-name">Negro</span>
+        </div>
+        <div class="swatch-card">
+          <span class="swatch-color swatch-white" aria-hidden="true"></span>
+          <span class="swatch-name">Blanco</span>
+        </div>
+        <div class="swatch-card">
+          <span class="swatch-color swatch-wine" aria-hidden="true"></span>
+          <span class="swatch-name">Vino tinto</span>
+        </div>
+        <div class="swatch-card">
+          <span class="swatch-color swatch-red" aria-hidden="true"></span>
+          <span class="swatch-name">Rojo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide slide-location slide-marco">
+    <div id="slide-4-anim"></div>
+    <div class="location-content fade-up">
+      <h2 class="location-title">Ubicación</h2>
+      <p class="location-address"><strong>Hacienda San José</strong><br>Av. Principal, Sector El Paraíso.<br>Maracaibo, Venezuela.</p>
+      <a href="https://maps.google.com/?q=Maracaibo,Venezuela" target="_blank" class="btn-maps">Ver en Google Maps</a>
+      <div class="rsvp-box fade-up delay-1">
+        <h2 class="rsvp-title">Confirmar Asistencia</h2>
+        <p class="rsvp-text">Por favor, escribe tu nombre y confirma antes del 1ro de Diciembre.</p>
+        <input type="text" id="guestName" class="rsvp-input" placeholder="Tu nombre y apellido...">
+        <button onclick="confirmarAsistencia()" class="btn-rsvp">
+          <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.9 1.2 2.9.8 3.4.8.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.5-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          Enviar confirmación
+        </button>
+      </div>
+      <div class="studio-credit fade-up delay-2">Elaborado por Ojeda Web Studio</div>
+    </div>
+  </section>
+</div>
+
+<script>
+  let pressTimer;
+  let isPressing = false;
+  let isOpening = false;
+
+  function startPress(event) {
+    if (isOpening) return;
+    if (event) event.preventDefault();
+    isPressing = true;
+    const seal = document.getElementById('seal');
+
+    seal.classList.remove('pressing');
+    void seal.offsetWidth;
+    seal.classList.add('pressing');
+
+    pressTimer = setTimeout(() => {
+      if (isPressing && !isOpening) abrirSobre();
+    }, 1500);
+  }
+
+  function cancelPress() {
+    if (isOpening) return;
+    isPressing = false;
+    clearTimeout(pressTimer);
+    const seal = document.getElementById('seal');
+
+    seal.classList.remove('pressing');
+  }
+
+  function abrirSobre() {
+    isOpening = true;
+    isPressing = false;
+    clearTimeout(pressTimer);
+
+    const wrapper = document.getElementById('envelope-wrapper');
+    const seal = document.getElementById('seal');
+    const hint = document.getElementById('tapHint');
+    const flash = document.getElementById('flashEffect');
+
+    seal.classList.remove('pressing');
+    seal.classList.add('hidden');
+    hint.classList.add('hidden');
+    wrapper.classList.add('open');
+    flash.classList.add('active');
+
+    setTimeout(() => {
+      wrapper.style.display = 'none';
+      seal.style.display = 'none';
+      hint.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      document.getElementById('scrollContainer').style.overflowY = 'scroll';
+    }, 2550);
+
+    setTimeout(() => {
+      flash.classList.remove('active');
+    }, 2650);
+  }
+
+  function crearPetalos() {
+    const container = document.getElementById('slide-1-anim');
+    for (let i = 0; i < 15; i++) {
+      const petal = document.createElement('div'); petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      const size = Math.random() * 10 + 10;
+      petal.style.width = size + 'px'; petal.style.height = size + 'px';
+      petal.style.animationDuration = (Math.random() * 7 + 5) + 's';
+      petal.style.animationDelay = (Math.random() * 5) + 's';
+      petal.style.backgroundColor = `rgba(230, 100, 100, ${Math.random() * 0.5 + 0.3})`;
+      container.appendChild(petal);
+    }
+  }
+
+  function crearDestellos() {
+    const container = document.getElementById('slide-2-anim');
+    for (let i = 0; i < 20; i++) {
+      const sparkle = document.createElement('div'); sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      const size = Math.random() * 4 + 2;
+      sparkle.style.width = size + 'px'; sparkle.style.height = size + 'px';
+      sparkle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+      sparkle.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(sparkle);
+    }
+  }
+
+  function crearHojasSlide4() {
+    const container = document.getElementById('slide-4-anim');
+    for (let i = 0; i < 12; i++) {
+      const leaf = document.createElement('div'); leaf.classList.add('gold-leaf');
+      leaf.style.left = Math.random() * 100 + 'vw';
+      const size = Math.random() * 8 + 6;
+      leaf.style.width = size + 'px'; leaf.style.height = size * 0.6 + 'px';
+      leaf.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      leaf.style.animationDelay = (Math.random() * 5) + 's';
+      container.appendChild(leaf);
+    }
+  }
+
+  crearPetalos(); crearDestellos(); crearHojasSlide4();
+
+  const eventDate = new Date(2026, 11, 20, 17, 0, 0).getTime();
+  const countdownInterval = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+    if (distance < 0) {
+      clearInterval(countdownInterval);
+      document.getElementById("countdown").innerHTML = `<div style="text-align:center; padding: 20px;"><h3 style="color:var(--accent-red); font-family:var(--font-serif); font-size: 24px; margin-bottom: 10px;">¡Hoy es el gran día!</h3><p style="font-size: 14px; color: #666;">Gracias por acompañarnos en este momento tan especial.</p></div>`;
+      return;
+    }
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+    document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+    document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+    document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+  }, 1000);
+
+  function confirmarAsistencia() {
+    const nombre = document.getElementById('guestName').value;
+    if (nombre.trim() === "") { alert("Por favor, escribe tu nombre antes de confirmar."); return; }
+    const mensaje = `¡Hola! Soy ${nombre}. Confirmo mi asistencia a la boda de Gabriella y Zachary. ¡No me lo perdería por nada!`;
+    const telefono = '584129219389';
+    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+  }
+
+  const slides = document.querySelectorAll('.slide');
+  const observerOptions = { root: document.getElementById('scrollContainer'), rootMargin: '0px', threshold: 0.5 };
+  const slideObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('active');
+    });
+  }, observerOptions);
+  slides.forEach(slide => slideObserver.observe(slide));
+</script>
+
+</body>
+</html>
