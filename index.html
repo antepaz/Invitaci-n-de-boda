@@ -303,7 +303,7 @@
 
   .flor-wrap {
     position: absolute;
-    top: 110px;
+    top: 100px;
     left: 50%;
     transform: translate(-50%, -100%);
     width: 78px;
@@ -585,12 +585,12 @@
         <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
               d="M 400 0 C 378 52, 406 120, 384 188 C 364 256, 404 324, 382 392 C 362 460, 402 528, 382 596 C 370 640, 332 665, 268 668 C 234 670, 212 656, 200 665" />
 
-        <!-- ENTRELAZADO TIPO ADN (parte de 200, 665 hasta 200, 145) -->
+        <!-- ENTRELAZADO TIPO ADN (termina cerrado en 200, 120) -->
         <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 168, 200 145" />
+              d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 165, 200 142 C 197 132, 200 125, 200 120" />
 
         <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 665 C 188 640, 188 615, 200 590 C 212 565, 212 540, 200 515 C 188 490, 188 465, 200 440 C 212 415, 212 390, 200 365 C 188 340, 188 315, 200 290 C 212 265, 212 240, 200 215 C 188 190, 188 168, 200 145" />
+              d="M 200 665 C 188 640, 188 615, 200 590 C 212 565, 212 540, 200 515 C 188 490, 188 465, 200 440 C 212 415, 212 390, 200 365 C 188 340, 188 315, 200 290 C 212 265, 212 240, 200 215 C 188 190, 188 165, 200 142 C 203 132, 200 125, 200 120" />
 
         <!-- RAMAS Y HOJAS LATERALES IZQUIERDA -->
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 10 110 Q 20 106 28 114" style="--delay: 0.55s;" />
@@ -612,7 +612,7 @@
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 615 Q 217 610 223 619" style="--delay: 2.15s;" />
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 465 Q 183 460 177 469" style="--delay: 2.5s;" />
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 315 Q 217 310 223 319" style="--delay: 2.85s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 175 Q 183 170 177 179" style="--delay: 3.15s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 165 Q 183 160 177 169" style="--delay: 3.15s;" />
       </svg>
     </div>
 
@@ -697,7 +697,7 @@
     const flor = document.getElementById('florWrap');
     if (!bg || !flor) return;
     const altoBg = bg.clientHeight;
-    const topEnBg = altoBg * (145 / 700);
+    const topEnBg = altoBg * (120 / 700);
     flor.style.top = (15 + topEnBg + 2) + 'px';
   }
 
@@ -847,6 +847,7 @@
 
 </body>
 </html>
+
 
 
 
