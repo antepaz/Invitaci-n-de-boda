@@ -176,11 +176,11 @@
   }
 
   /* =========================================
-     CONTENIDO DE LA INVITACIÓN (100dvh para móvil)
+     CONTENIDO DE LA INVITACIÓN (100svh estable)
      ========================================= */
   .invitation-container {
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
     overflow-y: scroll;
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
@@ -193,7 +193,7 @@
 
   .slide {
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
     width: 100vw;
     scroll-snap-align: start;
     display: flex;
@@ -242,7 +242,7 @@
   .countdown-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #888; }
 
   /* ================================
-     🌿 SLIDE ITINERARIO: RAÍCES + FLOR INTEGRADA
+     🌿 SLIDE ITINERARIO: RAÍCES + FLOR ESTABLE
      ================================ */
   .raices-bg {
     position: absolute;
@@ -300,7 +300,6 @@
 
   @keyframes drawPath { to { stroke-dashoffset: 0; } }
 
-  /* Flor sin transform-box: fill-box para evitar desfases al ocultarse la barra de Chrome */
   .flor-grupo .petalo {
     fill: rgba(184, 142, 72, 0.35);
     stroke: var(--accent-gold);
@@ -469,7 +468,6 @@
   .btn-rsvp:hover { background: #5c131f; }
   .btn-rsvp svg { width: 18px; height: 18px; fill: currentColor; }
 
-  /* Ubicado justo sobre el borde inferior del marco dorado de la última hoja */
   .studio-credit {
     position: absolute;
     bottom: 22px;
@@ -569,12 +567,12 @@
         <path class="raiz raiz-lat" pathLength="100" vector-effect="non-scaling-stroke"
               d="M 400 0 C 378 52, 406 120, 384 188 C 364 256, 404 324, 382 392 C 362 460, 402 528, 382 596 C 370 640, 332 665, 268 668 C 234 670, 212 656, 200 665" />
 
-        <!-- ENTRELAZADO TIPO ADN (parte de 200, 665 hasta 200, 125) -->
+        <!-- ENTRELAZADO TIPO ADN (parte de 200, 665 hasta 200, 145) -->
         <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 165, 200 140 C 195 130, 198 127, 200 125" />
+              d="M 200 665 C 212 640, 212 615, 200 590 C 188 565, 188 540, 200 515 C 212 490, 212 465, 200 440 C 188 415, 188 390, 200 365 C 212 340, 212 315, 200 290 C 188 265, 188 240, 200 215 C 212 190, 212 168, 200 145" />
 
         <path class="raiz raiz-centro" pathLength="100" vector-effect="non-scaling-stroke"
-              d="M 200 665 C 188 640, 188 615, 200 590 C 212 565, 212 540, 200 515 C 188 490, 188 465, 200 440 C 212 415, 212 390, 200 365 C 188 340, 188 315, 200 290 C 212 265, 212 240, 200 215 C 188 190, 188 165, 200 140 C 205 130, 202 127, 200 125" />
+              d="M 200 665 C 188 640, 188 615, 200 590 C 212 565, 212 540, 200 515 C 188 490, 188 465, 200 440 C 212 415, 212 390, 200 365 C 188 340, 188 315, 200 290 C 212 265, 212 240, 200 215 C 188 190, 188 168, 200 145" />
 
         <!-- RAMAS Y HOJAS LATERALES IZQUIERDA -->
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 10 110 Q 20 106 28 114" style="--delay: 0.55s;" />
@@ -596,10 +594,10 @@
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 615 Q 217 610 223 619" style="--delay: 2.15s;" />
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 465 Q 183 460 177 469" style="--delay: 2.5s;" />
         <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 207 315 Q 217 310 223 319" style="--delay: 2.85s;" />
-        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 165 Q 183 160 177 169" style="--delay: 3.15s;" />
+        <path class="rama" pathLength="100" vector-effect="non-scaling-stroke" d="M 193 175 Q 183 170 177 179" style="--delay: 3.15s;" />
 
-        <!-- FLOR FIJA EN LA PUNTA (200, 125) -->
-        <g class="flor-grupo" transform="translate(200, 125)">
+        <!-- FLOR FIJA JUSTO EN LA PUNTA (200, 145) -->
+        <g class="flor-grupo" transform="translate(200, 145)">
           <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 0;" d="M 0 0 C -15 -14, -14 -34, 0 -48 C 14 -34, 15 -14, 0 0 Z" />
           <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 1;" d="M 0 0 C -26 -5, -40 -19, -31 -35 C -17 -28, -9 -14, 0 0 Z" />
           <path class="petalo" vector-effect="non-scaling-stroke" style="--i: 2;" d="M 0 0 C 26 -5, 40 -19, 31 -35 C 17 -28, 9 -14, 0 0 Z" />
@@ -814,5 +812,6 @@
 
 </body>
 </html>
+
 
 
