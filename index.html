@@ -243,7 +243,7 @@
   .countdown-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #888; }
 
   /* ================================
-     🌿 SLIDE ITINERARIO: CAJA FIJA ESTABLE (SIN ESTIRARSE AL CAMBIAR LA BARRA)
+     🌿 SLIDE ITINERARIO: CAJA FIJA ESTABLE
      ================================ */
   .itinerario-stage {
     position: relative;
@@ -313,7 +313,6 @@
 
   @keyframes drawPath { to { stroke-dashoffset: 0; } }
 
-  /* 128 / 700 = 18.2857% dentro del alto fijo de 620px -> 113.37px */
   .flor-wrap {
     position: absolute;
     top: 113px;
@@ -565,7 +564,7 @@
     <div class="cover-content">
       <div class="cover-subtitle fade-up">Nuestra Boda</div>
       <div class="cover-names fade-up delay-1">Gabriella <br>&<br> Zachary</div>
-      <div class="cover-date fade-up delay-2">20 . 12 . 2026</div>
+      <div class="cover-date fade-up delay-2">20 . 12 . 2027</div>
     </div>
     <div class="scroll-hint fade-up delay-3">Desliza para ver más <span>↓</span></div>
   </section>
@@ -805,7 +804,7 @@
 
   crearPetalos(); crearDestellos(); crearHojasSlide4();
 
-  const eventDate = new Date(2026, 11, 20, 17, 0, 0).getTime();
+  const eventDate = new Date(2027, 11, 20, 17, 0, 0).getTime();
   const countdownInterval = setInterval(function() {
     const now = new Date().getTime();
     const distance = eventDate - now;
@@ -845,6 +844,7 @@
 
 </body>
 </html>
+
 
 
 
